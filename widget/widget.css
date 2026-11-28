@@ -1,0 +1,213 @@
+@font-face { font-family:'Vazirmatn'; src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Vazirmatn'; src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'IRANSans'; src:url('https://raw.githubusercontent.com/mhmmdq/IRANSans-Font/master/IRANSansWeb(FaNum).ttf') format('truetype'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'IRANSans'; src:url('https://raw.githubusercontent.com/mhmmdq/IRANSans-Font/master/IRANSansWeb(FaNum)_Bold.ttf') format('truetype'), url('https://raw.githubusercontent.com/mhmmdq/IRANSans-Font/master/IRANSansWeb(FaNum).ttf') format('truetype'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Estedad'; src:url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/statics/Estedad-Regular.woff2') format('woff2'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Estedad'; src:url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/statics/Estedad-Bold.woff2') format('woff2'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Sahel'; src:url('https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/Sahel.woff2') format('woff2'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Sahel'; src:url('https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/Sahel-Bold.woff2') format('woff2'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Noto Sans Arabic'; src:url('https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5/files/noto-sans-arabic-arabic-400-normal.woff2') format('woff2'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Noto Sans Arabic'; src:url('https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5/files/noto-sans-arabic-arabic-700-normal.woff2') format('woff2'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Noto Naskh Arabic'; src:url('https://cdn.jsdelivr.net/npm/@fontsource/noto-naskh-arabic@5/files/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Noto Naskh Arabic'; src:url('https://cdn.jsdelivr.net/npm/@fontsource/noto-naskh-arabic@5/files/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2'); font-weight:600 900; font-display:swap; }
+@font-face { font-family:'Dastkhat'; src:url('https://cdn.jsdelivr.net/gh/dastyar-io/dastkhat-font@main/dist/Dastkhat-Regular.woff2') format('woff2'), url('https://raw.githubusercontent.com/dastyar-io/dastkhat-font/main/dist/Dastkhat-Regular.woff2') format('woff2'); font-weight:400 500; font-display:swap; }
+@font-face { font-family:'Dastkhat'; src:url('https://cdn.jsdelivr.net/gh/dastyar-io/dastkhat-font@main/dist/Dastkhat-Bold.woff2') format('woff2'), url('https://raw.githubusercontent.com/dastyar-io/dastkhat-font/main/dist/Dastkhat-Bold.woff2') format('woff2'); font-weight:600 900; font-display:swap; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 330px;
+  height: 278px;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--w-font, 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif);
+  user-select: none;
+}
+.drag { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+
+.w-card {
+  width: 318px;
+  height: 266px;
+  margin: 6px;
+  padding: 13px 14px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, var(--w-op, 0.88));
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
+  color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.w-card.light {
+  background: rgba(255, 255, 255, var(--w-op, 0.90));
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  color: #0F172A;
+}
+
+.w-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.w-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.w-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: #3B82F6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+}
+.w-clock {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  opacity: 0.92;
+}
+.w-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.w-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(148, 163, 184, 0.12);
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.w-btn:hover {
+  background: rgba(59, 130, 246, 0.26);
+  transform: scale(1.04);
+}
+.w-btn.active {
+  background: rgba(59, 130, 246, 0.35);
+  border-color: #60A5FA;
+}
+
+.w-date-block {
+  padding: 2px 0;
+}
+.w-primary-date {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.w-secondary-date {
+  margin-top: 2px;
+  font-size: 11px;
+  opacity: 0.74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w-rates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.w-rate-item {
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  min-width: 0;
+}
+.w-card.light .w-rate-item {
+  background: rgba(241, 245, 249, 0.9);
+  border-color: rgba(203, 213, 225, 0.7);
+}
+.w-rate-name {
+  font-size: 10px;
+  opacity: 0.76;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-rate-val {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.w-rate-chg {
+  font-size: 9.5px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.w-rate-chg.up { color: #22C55E; }
+.w-rate-chg.dn { color: #EF4444; }
+.w-rate-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 10.5px;
+  opacity: 0.68;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.w-footer {
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.w-footer:hover {
+  background: rgba(59, 130, 246, 0.26);
+}
+.w-task-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #3B82F6;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.w-task-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+html[data-ui="amoled"] .w-card, html[data-ui="amoled"] .mw-card { background: rgba(0, 0, 0, var(--w-op, 0.92)) !important; border-color: rgba(255,255,255,0.16); }
+html[data-ui="minimal"] .w-card, html[data-ui="minimal"] .mw-card { border-radius: 10px; box-shadow: none; }
+html[data-ui="bento"] .w-card, html[data-ui="bento"] .mw-card { border-radius: 30px; }
+html[data-ui="cyber"] .w-card, html[data-ui="cyber"] .mw-card { background: rgba(15, 7, 32, var(--w-op, 0.9)) !important; border-color: rgba(168,85,247,0.55); box-shadow: 0 0 22px rgba(139,92,246,0.34); }
+html[data-ui="persian"] .w-card.light, html[data-ui="persian"] .mw-card.light { background: rgba(245, 239, 230, var(--w-op, 0.92)) !important; }
+html[data-ui="matcha"] .w-card.light, html[data-ui="matcha"] .mw-card.light { background: rgba(238, 246, 232, var(--w-op, 0.92)) !important; }
+html[data-ui="nowruz"] .w-card, html[data-ui="nowruz"] .mw-card { background: rgba(6, 36, 26, var(--w-op, 0.88)) !important; border-color: rgba(52,211,153,0.42); }
+html[data-ui="yalda"] .w-card, html[data-ui="yalda"] .mw-card { background: rgba(42, 8, 18, var(--w-op, 0.9)) !important; border-color: rgba(244,63,94,0.45); }
+html[data-ui="christmas"] .w-card, html[data-ui="christmas"] .mw-card { background: rgba(28, 10, 12, var(--w-op, 0.88)) !important; border-color: rgba(239,68,68,0.42); }
+html[data-ui="birthday"] .w-card, html[data-ui="birthday"] .mw-card { background: rgba(31, 11, 46, var(--w-op, 0.88)) !important; border-color: rgba(236,72,153,0.45); }

@@ -1,0 +1,63 @@
+{
+  "name": "smart-cal-windows",
+  "productName": "Smart Cal",
+  "version": "75.7.0",
+  "description": "Smart Cal — تقویم هوشمند جامع ویندوز با ویجت تقویم ماهانه + ویجت بازار و کارهای امروز، آیکون پویا و نرخ لحظه‌ای طلا و ارز",
+  "author": "Siavicii",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.smartcal.windows",
+    "productName": "Smart Cal",
+    "copyright": "Copyright © 2026 Smart Cal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "widget/**/*",
+      "widget-month/**/*",
+      "www/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Smart Cal",
+      "artifactName": "SmartCal-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "SmartCal-Portable-${version}.exe"
+    }
+  }
+}

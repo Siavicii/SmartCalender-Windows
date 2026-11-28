@@ -1,0 +1,6 @@
+/* Windows Desktop Scrollbar & Layout Polish */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+#pwaInstallBanner, #installPwaCard { display: none !important; }

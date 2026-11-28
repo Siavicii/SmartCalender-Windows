@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Smart Cal Widget</title>
+<link rel="stylesheet" href="./widget.css">
+</head>
+<body>
+  <div class="w-card" id="wCard">
+    <div class="w-top drag">
+      <div class="w-brand">
+        <span class="w-dot" id="wAccentDot"></span>
+        <span class="w-clock" id="wClock">--:--</span>
+      </div>
+      <div class="w-btns no-drag">
+        <button type="button" id="btnPin" class="w-btn" title="سنجاق روی همه پنجره‌ها">📌</button>
+        <button type="button" id="btnOpen" class="w-btn" title="باز کردن Smart Cal">⛶</button>
+        <button type="button" id="btnHide" class="w-btn" title="مخفی کردن ویجت">✕</button>
+      </div>
+    </div>
+
+    <div class="w-date-block drag" id="wDateBlock">
+      <div class="w-primary-date" id="wPrimaryDate">در حال بارگذاری...</div>
+      <div class="w-secondary-date" id="wSecondaryDate">Smart Cal</div>
+    </div>
+
+    <div class="w-rates" id="wRates">
+      <div class="w-rate-empty">نرخ لحظه‌ای طلا و ارز پس از همگام‌سازی نمایش داده می‌شود</div>
+    </div>
+
+    <div class="w-footer no-drag" id="wTaskStrip" title="کلیک برای باز کردن Smart Cal">
+      <span class="w-task-badge" id="wTaskCount">۰</span>
+      <span class="w-task-text" id="wTaskText">بدون یادداشت باز برای امروز</span>
+    </div>
+  </div>
+  <script src="./widget.js"></script>
+</body>
+</html>

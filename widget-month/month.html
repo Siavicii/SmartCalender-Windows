@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Smart Cal Monthly Widget</title>
+<link rel="stylesheet" href="./month.css">
+</head>
+<body>
+  <div class="mw-card" id="mwCard">
+    <div class="mw-head drag">
+      <div class="mw-nav no-drag">
+        <button type="button" id="mwPrev" class="mw-icon-btn" title="ماه قبل">❮</button>
+        <div class="mw-title-wrap">
+          <div class="mw-title" id="mwTitle">---</div>
+          <div class="mw-sub" id="mwSub">Smart Cal</div>
+        </div>
+        <button type="button" id="mwNext" class="mw-icon-btn" title="ماه بعد">❯</button>
+      </div>
+      <div class="mw-actions no-drag">
+        <button type="button" id="mwToday" class="mw-pill-btn" title="برو به امروز">امروز</button>
+        <button type="button" id="mwPin" class="mw-icon-btn" title="سنجاق روی همه پنجره‌ها">📌</button>
+        <button type="button" id="mwOpen" class="mw-icon-btn" title="باز کردن Smart Cal">⛶</button>
+        <button type="button" id="mwHide" class="mw-icon-btn" title="مخفی کردن ویجت">✕</button>
+      </div>
+    </div>
+
+    <div class="mw-weekdays" id="mwWeekdays"></div>
+    <div class="mw-grid" id="mwGrid"></div>
+
+    <div class="mw-footer no-drag" id="mwFooter" title="کلیک برای باز کردن این روز در Smart Cal">
+      <div class="mw-foot-top">
+        <b id="mwSelDate">---</b>
+        <span class="mw-foot-alt" id="mwSelAlt">---</span>
+      </div>
+      <div class="mw-foot-ev" id="mwSelEvents">مناسبتی ثبت نشده است</div>
+    </div>
+  </div>
+  <script src="./month.js"></script>
+</body>
+</html>
