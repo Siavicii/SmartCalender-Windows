@@ -22,6 +22,13 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Extract Version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          echo "version=$v" >> $env:GITHUB_OUTPUT
+
       - name: Install dependencies
         run: npm install
 
@@ -31,7 +38,7 @@ jobs:
       - name: Upload Windows EXE Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SmartCal-Windows-v75.7-EXE
+          name: SmartCal-Windows-v${{ steps.ver.outputs.version }}-EXE
           path: |
             dist/SmartCal-Setup-*.exe
             dist/SmartCal-Portable-*.exe
@@ -39,15 +46,29 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v75.7-win-${{ github.run_number }}
-          name: Smart Cal Windows v75.7 (Build #${{ github.run_number }})
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Smart Cal Windows v${{ steps.ver.outputs.version }}
           body: |
-            نسخه دسکتاپ ویندوز Smart Cal (v75.7) شامل:
-            - نصب‌کننده رسمی ویندوز (`SmartCal-Setup-75.7.0.exe`)
-            - نسخه پرتابل بدون نیاز به نصب (`SmartCal-Portable-75.7.0.exe`)
-            - ویجت شیشه‌ای **تقویم ماهانه مستقل** روی دسکتاپ (با تعطیلات رسمی و یادداشت‌ها)
-            - ویجت شیشه‌ای **بازار و کارهای امروز** + آیکون پویا در System Tray
-            - کلیدهای میانبر سراسری `Ctrl+Alt+S` (برنامه) و `Ctrl+Alt+W` (ویجت‌ها)
+            نسخه دسکتاپ ویندوز Smart Cal (`v${{ steps.ver.outputs.version }}`) شامل:
+            - نصب‌کننده رسمی ویندوز (`SmartCal-Setup-${{ steps.ver.outputs.version }}.exe`)
+            - نسخه پرتابل بدون نیاز به نصب (`SmartCal-Portable-${{ steps.ver.outputs.version }}.exe`)
+            - پشتیبانی کامل سه‌زبانه (فارسی / کوردی / انگلیسی) و ۱۶ فونت آفلاین WOFF2
+            - آرشیو دائمی تعطیلات و غیرحضوری‌های اضطراری
+            - ویجت شیشه‌ای **تقویم ماهانه مستقل** و ویجت **بازار و کارهای امروز** + آیکون پویا در System Tray
           files: |
             dist/SmartCal-Setup-*.exe
             dist/SmartCal-Portable-*.exe
+
+      - name: Cleanup Previous Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CURRENT_TAG: v${{ steps.ver.outputs.version }}
+        run: |
+          $tags = gh release list --limit 50 --json tagName --jq '.[].tagName'
+          foreach ($t in $tags) {
+            if ($t -and $t -ne $env:CURRENT_TAG) {
+              Write-Host "Deleting old release: $t"
+              gh release delete $t --yes --cleanup-tag
+            }
+          }
