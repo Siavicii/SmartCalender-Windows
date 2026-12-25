@@ -241,7 +241,7 @@ function createMainWindow() {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true
     }
   });
 
@@ -249,13 +249,13 @@ function createMainWindow() {
   mainWindow.once("ready-to-show", () => mainWindow.show());
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:\/\//i.test(url)) shell.openExternal(url);
+    if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: "deny" };
   });
   mainWindow.webContents.on("will-navigate", (ev, url) => {
     if (/^https?:\/\//i.test(url)) {
       ev.preventDefault();
-      shell.openExternal(url);
+      if (/^https:\/\//i.test(url)) shell.openExternal(url);
     }
   });
 
@@ -312,7 +312,7 @@ function createWidgetWindow() {
       preload: path.join(__dirname, "widget-preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true
     }
   });
 
@@ -357,7 +357,7 @@ function createMonthWidgetWindow() {
       preload: path.join(__dirname, "month-widget-preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true
     }
   });
 
@@ -434,10 +434,37 @@ function scheduleExactMidnightUpdate() {
   }, delay);
 }
 
+
+// [fetch-allowlist:start]
+// The renderer may only ask the main process to fetch known data hosts
+// (plus the user's own Cloudflare Worker). Anything else is refused, so a
+// renderer compromise cannot turn this into a general SSRF proxy.
+const ALLOWED_FETCH_HOSTS = new Set([
+  "api.open-meteo.com", "geocoding-api.open-meteo.com", "air-quality-api.open-meteo.com",
+  "api.waqi.info", "call4.tgju.org", "call5.tgju.org", "www.tgju.org",
+  "cdn.jsdelivr.net", "raw.githubusercontent.com", "siavicii.github.io",
+  "open.er-api.com", "api.gold-api.com", "api.nobitex.ir", "api.wallex.ir",
+  "api.tetherland.com", "api.bigdatacloud.net", "date.nager.at", "ipwho.is",
+  "ipapi.co", "nominatim.openstreetmap.org", "generativelanguage.googleapis.com",
+  "www.googleapis.com", "www.isna.ir", "www.mehrnews.com", "www.irna.ir",
+  "www.eghtesadnews.com", "www.zoomit.ir", "digiato.com", "www.varzesh3.com",
+  "feeds.bbci.co.uk", "feeds.npr.org", "www.theverge.com", "api.airvisual.com",
+  "airnow.tehran.ir", "data.sensor.community"
+]);
+function isAllowedFetchUrl(raw) {
+  try {
+    const u = new URL(String(raw || ""));
+    if (u.protocol !== "https:") return false;
+    return ALLOWED_FETCH_HOSTS.has(u.hostname) || u.hostname.endsWith(".workers.dev");
+  } catch (e) { return false; }
+}
+// [fetch-allowlist:end]
+
 // IPC HANDLERS
 ipcMain.on("sc:is-dark-sync", (ev) => { ev.returnValue = nativeTheme.shouldUseDarkColors; });
 
 ipcMain.handle("sc:fetch-url", async (_ev, { url, timeoutMs = 10000 }) => {
+  if (!isAllowedFetchUrl(url)) return null;
   const controller = new AbortController();
   const tid = setTimeout(() => controller.abort(), Math.min(Number(timeoutMs) || 10000, 18000));
   try {
@@ -483,7 +510,7 @@ ipcMain.handle("sc:notify", (_ev, { title, body }) => {
 });
 
 ipcMain.handle("sc:open-external", (_ev, { url }) => {
-  if (/^https?:\/\//i.test(String(url || ""))) shell.openExternal(String(url));
+  if (/^https:\/\//i.test(String(url || ""))) shell.openExternal(String(url));
 });
 
 ipcMain.handle("sc:sync-prefs", (_ev, incoming) => {
