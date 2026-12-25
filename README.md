@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💻 Smart Cal Windows — تقویم هوشمند دسکتاپ ویندوز (`v82.7.0`)
+# 💻 Smart Cal Windows — تقویم هوشمند دسکتاپ ویندوز (`v82.8.0`)
 
 **نسخه بومی دسکتاپ ویندوز تقویم هوشمند Smart Cal — با ویجت شیشه‌ای تقویم ماهانه، ویجت بازار و کارهای امروز، آیکون پویا در System Tray، تعطیلات اضطراری و پشتیبانی کامل سه‌زبانه**
 
@@ -17,7 +17,7 @@
 
 ---
 
-## ✨ امکانات کلیدی نسخه `v82.7.0`
+## ✨ امکانات کلیدی نسخه `v82.8.0`
 
 <div align="center">
 
@@ -39,8 +39,8 @@
 ## 📥 دانلود و نصب
 
 از صفحه **[GitHub Releases](https://github.com/Siavicii/SmartCalender-Windows/releases/latest)** یکی از دو نسخه زیر را دانلود کنید:
-- **نصب‌کننده رسمی (Installer):** `SmartCal-Setup-82.7.0.exe`
-- **نسخه پرتابل بدون نیاز به نصب (Portable):** `SmartCal-Portable-82.7.0.exe`
+- **نصب‌کننده رسمی (Installer):** `SmartCal-Setup-82.8.0.exe`
+- **نسخه پرتابل بدون نیاز به نصب (Portable):** `SmartCal-Portable-82.8.0.exe`
 
 ---
 
