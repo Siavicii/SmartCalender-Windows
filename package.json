@@ -1,7 +1,7 @@
 {
   "name": "smart-cal-windows",
   "productName": "Smart Cal",
-  "version": "83.2.0",
+  "version": "83.3.0",
   "description": "Smart Cal — تقویم هوشمند جامع ویندوز با ویجت تقویم ماهانه + ویجت بازار و کارهای امروز، آیکون پویا و نرخ لحظه‌ای طلا و ارز",
   "author": "Siavicii",
   "main": "electron/main.js",
