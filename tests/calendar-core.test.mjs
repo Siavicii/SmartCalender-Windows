@@ -23,10 +23,8 @@ function extract(startMarker, endMarker) {
 const ctx = {};
 vm.createContext(ctx);
 vm.runInContext(
-  extract("const div=", "// Official Iranian Calendar Events") +
-    extract("const BASE_EV=", "const IR_OFFICIAL_YEAR_HOL=") +
-    extract("function normJalaliDateKey", "function expandMultidayEmergencyKeys") +
-    extract("function nextJalaliDay", "function getHappyUserOccasions") +
+  fs.readFileSync(path.join(path.dirname(appPath), "calendar-core.js"), "utf8") +
+    fs.readFileSync(path.join(path.dirname(appPath), "holidays-data.js"), "utf8") +
     ";Object.assign(this,{jalCal,isLeap,mLen,isValidJalaliDate,isValidGregorianDate,g2d,d2g,j2d,d2j,toG,toJ,wDay,BASE_EV,normJalaliDateKey,normMonthDayKey,nextJalaliDay});",
   ctx
 );
@@ -163,4 +161,14 @@ test("invalid dates are rejected by the validators", () => {
   assert.equal(isValidGregorianDate(1900, 2, 29), false);
   assert.equal(isValidGregorianDate(2000, 2, 29), true);
   assert.equal(isValidGregorianDate(2026, 4, 31), false);
+});
+
+test("vernal equinox and year animal", () => {
+  const eq = ctx.calcVernalEquinoxIRST(1405);
+  assert.ok(eq.jy === 1404 || eq.jy === 1405);
+  assert.ok(eq.jd === 1 || eq.jd === 30 || eq.jd === 29);
+  const ms = ctx.getEquinoxUtcMs(eq);
+  assert.ok(Number.isFinite(ms));
+  const animal = ctx.getYearAnimalInfo(1405);
+  assert.ok(animal && typeof animal === "object");
 });
