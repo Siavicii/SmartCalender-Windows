@@ -23,6 +23,7 @@ jobs:
           node-version: "20"
 
       - name: Run tests (gate before release)
+        shell: bash
         run: node --test tests/*.test.mjs
 
       - name: Extract Version
